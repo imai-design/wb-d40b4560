@@ -43,14 +43,16 @@
 </script>
 <style>
   :root{
-    --sumi: #1a1512;
-    --sumi-2: #241e19;
-    --sumi-3: #2c241d;
-    --okibi: #ff6b1a;
-    --oki-shu: #b3301a;
-    --kinari: #f3e9db;
-    --haihaku: #bcb0a1;
-    --line: rgba(243,233,219,0.12);
+    --sumi: #1a1512;      /* 炭黒（header/hero背景） */
+    --line-dark: rgba(243,233,219,.14);
+    --okibi: #ff6b1a;     /* 熾火グロー：ember signatureの発光のみに使用 */
+    --shu: #b3301a;       /* 朱：CTA塗り／見出しの小さな点と下線のみ */
+    --kinari: #f3e9db;    /* 生成り：紙面の背景／暗色部の文字色 */
+    --kinari-soft: rgba(243,233,219,.72);
+    --ink: #241e19;       /* 墨：紙面の本文文字色 */
+    --ink-soft: #5c5044;  /* 墨の淡色：紙面の副次文字（コントラスト比約6.5:1） */
+    --paper-alt: #ece1d0; /* 生成りよりわずかに濃い紙：段差用 */
+    --line-paper: rgba(36,30,25,.15);
     --radius: 4px;
     --maxw: 880px;
   }
@@ -58,8 +60,8 @@
   html{-webkit-text-size-adjust:100%;}
   body{
     margin:0;
-    background:var(--sumi);
-    color:var(--kinari);
+    background:var(--kinari);
+    color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic",sans-serif;
     line-height:1.85;
     font-size:16px;
@@ -79,28 +81,30 @@
   a:focus-visible,
   button:focus-visible,
   [tabindex]:focus-visible{
-    outline:3px solid var(--okibi);
+    outline:3px solid var(--shu);
     outline-offset:3px;
     border-radius:2px;
   }
 
   /* 非公式デモバナー */
   .demo-banner{
-    background:var(--oki-shu);
+    background:var(--shu);
     color:var(--kinari);
-    font-size:12.5px;
-    letter-spacing:.03em;
+    font-size:14px;
+    letter-spacing:.02em;
     text-align:center;
-    padding:8px 12px;
+    padding:9px 12px;
     line-height:1.6;
     position:relative;
     z-index:50;
   }
 
-  /* ヘッダー */
+  /* ヘッダー（炭黒） */
   header.site{
+    background:var(--sumi);
+    color:var(--kinari);
     padding:18px 0;
-    border-bottom:1px solid var(--line);
+    border-bottom:1px solid var(--line-dark);
   }
   header.site .wrap{
     display:flex;
@@ -119,33 +123,37 @@
     display:block;
     font-family:-apple-system,sans-serif;
     font-weight:400;
-    font-size:11.5px;
-    color:var(--haihaku);
-    letter-spacing:.08em;
-    margin-top:2px;
+    font-size:14px;
+    color:var(--kinari-soft);
+    letter-spacing:.06em;
+    margin-top:3px;
   }
   .header-tel{
+    display:inline-flex;
+    align-items:center;
+    min-height:48px;
     font-size:14px;
     font-weight:700;
-    color:var(--okibi);
+    color:var(--kinari);
     text-decoration:none;
-    border:1px solid var(--okibi);
-    padding:8px 14px;
+    background:var(--shu);
+    padding:0 16px;
     border-radius:var(--radius);
     white-space:nowrap;
   }
 
-  /* HERO */
+  /* HERO（炭黒・signature維持） */
   .hero{
-    padding:56px 0 44px;
+    background:var(--sumi);
+    color:var(--kinari);
+    padding:56px 0 48px;
     text-align:center;
     position:relative;
   }
   .hero .eyebrow{
-    font-size:12.5px;
-    letter-spacing:.18em;
-    color:var(--haihaku);
-    text-transform:uppercase;
+    font-size:14px;
+    letter-spacing:.14em;
+    color:var(--kinari-soft);
   }
   .hero h1{
     font-size:clamp(26px,5.6vw,42px);
@@ -160,7 +168,7 @@
     opacity:.92;
   }
 
-  /* 熾火 signature */
+  /* 熾火 signature（変更なし） */
   .ember-bed{
     position:relative;
     max-width:640px;
@@ -172,7 +180,7 @@
     left:8%;right:8%;bottom:6px;
     height:5px;
     border-radius:50%;
-    background:linear-gradient(90deg, transparent, var(--okibi) 30%, var(--oki-shu) 55%, var(--okibi) 78%, transparent);
+    background:linear-gradient(90deg, transparent, var(--okibi) 30%, var(--shu) 55%, var(--okibi) 78%, transparent);
     filter:blur(7px);
     opacity:0;
     animation:ashFade 1.2s ease-out .9s forwards;
@@ -246,68 +254,97 @@
     letter-spacing:.02em;
   }
   .btn-primary{
-    background:var(--okibi);
-    box-shadow:0 3px 0 var(--oki-shu);
-    color:#1a1512;
+    background:var(--shu);
+    color:var(--kinari);
     font-weight:800;
   }
   .btn-outline{
-    border:1px solid var(--line);
+    border:1px solid var(--line-dark);
     color:var(--kinari);
   }
+  .btn-line{
+    border:1px solid var(--ink);
+    color:var(--ink);
+    background:transparent;
+  }
 
-  /* セクション共通 */
+  /* セクション共通（紙面） */
   section{
     padding:52px 0;
-    border-top:1px solid var(--line);
+    border-top:1px solid var(--line-paper);
   }
-  section.alt{background:var(--sumi-2);}
+  section.hero{border-top:none;}
+  section.alt{background:var(--paper-alt);}
+  #kodawari{border-top:2px solid var(--shu);}
   .eyebrow-sm{
-    font-size:11.5px;
-    letter-spacing:.16em;
-    color:var(--okibi);
-    text-transform:uppercase;
-    margin-bottom:10px;
-    display:block;
-  }
-  h2{font-size:clamp(21px,3.6vw,28px);margin-bottom:8px;}
-  .section-lead{color:var(--haihaku);font-size:14.5px;margin-top:6px;max-width:560px;}
-
-  /* 強み */
-  .kodawari-list{
-    display:grid;
-    gap:18px;
-    margin-top:32px;
-  }
-  .kodawari-item{
-    background:var(--sumi-3);
-    border:1px solid var(--line);
-    border-left:3px solid var(--okibi);
-    border-radius:var(--radius);
-    padding:22px 22px 24px;
-  }
-  .kodawari-item h3{
-    font-size:17px;
-    margin-bottom:10px;
-  }
-  .kodawari-item .num{
-    color:var(--okibi);
-    font-family:"Shippori Mincho",serif;
-    font-size:13px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    font-size:14px;
     letter-spacing:.1em;
-    display:block;
+    color:var(--shu);
+    font-weight:700;
+    margin-bottom:12px;
+    padding-bottom:4px;
+    border-bottom:2px solid var(--shu);
+  }
+  .eyebrow-sm::before{
+    content:"";
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--shu);
+    flex:none;
+  }
+  h2{font-size:clamp(21px,3.6vw,28px);margin-bottom:8px;color:var(--ink);}
+  .section-lead{color:var(--ink-soft);font-size:14.5px;margin-top:6px;max-width:560px;}
+
+  /* お品書き（3つの、譲れないところ） */
+  .oshinagaki{
+    list-style:none;
+    margin:32px 0 0;
+    padding:0;
+    border-top:1px solid var(--line-paper);
+  }
+  .oshinagaki li{
+    position:relative;
+    padding:22px 0 22px 18px;
+    border-bottom:1px solid var(--line-paper);
+  }
+  .oshinagaki li::before{
+    content:"";
+    position:absolute;
+    left:0;top:30px;
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--shu);
+  }
+  .oshinagaki h3{
+    font-size:17px;
+    font-weight:700;
     margin-bottom:8px;
+    color:var(--ink);
   }
-  .kodawari-item blockquote{
-    margin:12px 0 0;
-    padding:12px 14px;
-    border-left:2px solid var(--line);
-    color:var(--haihaku);
-    font-size:13.5px;
-    font-style:normal;
-    line-height:1.8;
+  .oshinagaki p{
+    margin:0;
+    font-size:14.5px;
+    color:var(--ink-soft);
+    max-width:560px;
   }
-  .kodawari-item p.body-text{font-size:14.5px;color:var(--kinari);opacity:.9;}
+
+  /* 店主のことば（引用は1つだけ大きく） */
+  .pull-quote{margin:40px 0 4px;}
+  .quote-text{
+    font-family:"Shippori Mincho",serif;
+    font-weight:600;
+    font-size:clamp(19px,4.4vw,25px);
+    line-height:1.95;
+    color:var(--ink);
+    margin:14px 0 10px;
+  }
+  .quote-cite{
+    font-size:14px;
+    color:var(--ink-soft);
+  }
 
   /* メニュー特徴 */
   .tag-grid{
@@ -318,27 +355,16 @@
   }
   .tag-chip{
     background:var(--kinari);
-    color:var(--sumi);
-    border-radius:2px;
+    border:1px solid var(--line-paper);
+    border-radius:var(--radius);
     padding:14px 16px;
     min-width:150px;
     flex:1 1 150px;
-    box-shadow:2px 2px 0 rgba(0,0,0,.25);
-    position:relative;
-  }
-  .tag-chip::before{
-    content:"";
-    position:absolute;
-    top:-4px;left:14px;
-    width:8px;height:8px;
-    border-radius:50%;
-    background:var(--sumi);
-    box-shadow:0 0 0 2px var(--kinari);
   }
   .tag-chip .label{
-    font-size:10.5px;
-    letter-spacing:.1em;
-    color:var(--oki-shu);
+    font-size:14px;
+    letter-spacing:.06em;
+    color:var(--ink-soft);
     font-weight:700;
     display:block;
     margin-bottom:6px;
@@ -348,78 +374,96 @@
     font-weight:600;
     font-size:15.5px;
     line-height:1.5;
+    color:var(--ink);
   }
 
-  /* 店舗情報 */
-  .info-table{
-    margin-top:28px;
-    border-top:1px solid var(--line);
+  /* 情報テーブル（ご予約セクション内の営業時間表） */
+  .hours-table{
+    margin-top:34px;
+    border-top:1px solid var(--line-paper);
   }
   .info-row{
     display:flex;
     gap:18px;
     padding:16px 0;
-    border-bottom:1px solid var(--line);
+    border-bottom:1px solid var(--line-paper);
     flex-wrap:wrap;
   }
   .info-row dt{
     flex:0 0 96px;
-    font-size:12.5px;
-    letter-spacing:.06em;
-    color:var(--okibi);
+    font-size:14px;
+    letter-spacing:.04em;
+    color:var(--ink);
     font-weight:700;
   }
   .info-row dd{
     margin:0;
     flex:1 1 220px;
     font-size:15px;
-    color:var(--kinari);
+    color:var(--ink);
   }
   .info-row dd .note{
     display:block;
-    color:var(--haihaku);
-    font-size:12.5px;
+    color:var(--ink-soft);
+    font-size:14px;
     margin-top:4px;
   }
-  .info-row a.maplink,
-  .info-row a.tellink{
-    color:var(--okibi);
+  .info-row a.maplink{
+    color:var(--shu);
     text-decoration:underline;
     text-underline-offset:3px;
     font-weight:700;
   }
-  .info-cta{
-    display:flex;
-    gap:12px;
-    flex-wrap:wrap;
-    margin-top:24px;
+
+  /* ご予約：電話特大 */
+  .tel-block{
+    margin-top:34px;
+    padding:30px 0;
+    text-align:center;
+    border-top:2px solid var(--shu);
+    border-bottom:1px solid var(--line-paper);
+  }
+  .tel-label{
+    display:block;
+    font-size:14px;
+    letter-spacing:.08em;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+  }
+  .tel-giant{
+    display:inline-block;
+    font-family:"Shippori Mincho",serif;
+    font-weight:800;
+    font-size:clamp(30px,9vw,50px);
+    color:var(--shu);
+    text-decoration:none;
+    letter-spacing:.01em;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+  .tel-giant:hover{text-decoration:underline;}
+  .tel-note{
+    display:block;
+    margin-top:12px;
+    font-size:14px;
+    color:var(--ink-soft);
   }
 
-  /* 予約 */
-  .reserve-box{
+  .threads-note{
     margin-top:26px;
-    display:grid;
-    gap:14px;
+    text-align:center;
   }
-  .reserve-item{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:14px;
-    padding:18px 20px;
-    background:var(--sumi-3);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    flex-wrap:wrap;
+  .threads-note p{
+    margin:0 0 14px;
+    font-size:15px;
+    color:var(--ink);
   }
-  .reserve-item .rtext .rtitle{font-weight:700;font-size:15px;}
-  .reserve-item .rtext .rsub{font-size:12.5px;color:var(--haihaku);margin-top:4px;}
 
   /* このページについて */
   .note-box{
     margin-top:20px;
-    font-size:13px;
-    color:var(--haihaku);
+    font-size:14px;
+    color:var(--ink-soft);
     line-height:1.9;
     max-width:640px;
   }
@@ -427,54 +471,53 @@
 
   /* フッター */
   footer.site{
-    background:var(--sumi-2);
-    border-top:1px solid var(--line);
+    background:var(--paper-alt);
+    border-top:1px solid var(--line-paper);
     padding:40px 0 110px;
-    font-size:13px;
-    color:var(--haihaku);
+    font-size:14px;
+    color:var(--ink-soft);
   }
   footer.site .foot-notice{
-    background:rgba(255,107,26,.08);
-    border:1px solid rgba(255,107,26,.3);
+    background:rgba(179,48,26,.08);
+    border:1px solid rgba(179,48,26,.3);
     border-radius:var(--radius);
     padding:16px 18px;
-    color:var(--kinari);
-    font-size:13px;
+    color:var(--ink);
+    font-size:14px;
     line-height:1.9;
     margin-bottom:26px;
   }
-  footer.site .foot-notice strong{color:var(--okibi);}
+  footer.site .foot-notice strong{color:var(--shu);}
   .foot-grid{
     display:grid;
     gap:22px;
     grid-template-columns:1fr;
   }
   .foot-block h4{
-    font-size:11.5px;
-    letter-spacing:.1em;
-    color:var(--okibi);
+    font-size:14px;
+    letter-spacing:.06em;
+    color:var(--ink);
     margin:0 0 8px;
-    text-transform:uppercase;
     font-weight:700;
   }
   .foot-block p{margin:0 0 4px;}
-  .foot-block a{text-decoration:underline;text-underline-offset:3px;}
+  .foot-block a{color:var(--shu);text-decoration:underline;text-underline-offset:3px;}
   .copyright{
     margin-top:26px;
     padding-top:18px;
-    border-top:1px solid var(--line);
-    font-size:11.5px;
-    color:var(--haihaku);
+    border-top:1px solid var(--line-paper);
+    font-size:14px;
+    color:var(--ink-soft);
   }
 
-  /* モバイル固定CTA */
+  /* モバイル固定CTA（炭黒） */
   .mobile-cta{
     position:fixed;
     left:0;right:0;bottom:0;
     z-index:60;
     display:flex;
     background:var(--sumi);
-    border-top:1px solid var(--line);
+    border-top:1px solid var(--line-dark);
     padding:10px 12px calc(10px + env(safe-area-inset-bottom));
     gap:10px;
   }
@@ -490,13 +533,12 @@
     font-weight:700;
     text-decoration:none;
   }
-  .mobile-cta .m-tel{background:var(--okibi);color:#1a1512;}
-  .mobile-cta .m-map{border:1px solid var(--line);color:var(--kinari);}
+  .mobile-cta .m-tel{background:var(--shu);color:var(--kinari);}
+  .mobile-cta .m-map{border:1px solid var(--line-dark);color:var(--kinari);}
 
   @media (min-width:760px){
     .mobile-cta{display:none;}
     footer.site{padding-bottom:40px;}
-    .kodawari-list{grid-template-columns:repeat(3,1fr);}
     .foot-grid{grid-template-columns:1.3fr 1fr 1fr;}
   }
 
@@ -543,27 +585,28 @@
   <section id="kodawari" aria-labelledby="kodawari-h">
     <div class="wrap">
       <span class="eyebrow-sm">こだわり</span>
-      <h2 id="kodawari-h">3つの、譲れないところ</h2>
+      <h2 id="kodawari-h">お品書き、3つの譲れないところ</h2>
       <p class="section-lead">開店したばかりの一軒ですが、素材と焼き方、そして接客の姿勢だけは最初から決めています。</p>
 
-      <div class="kodawari-list">
-        <article class="kodawari-item">
-          <span class="num">01 ／ 素材</span>
-          <h3>八ヶ岳から届く、甲斐路軍鶏</h3>
-          <p class="body-text">八ヶ岳産の甲斐路軍鶏を、佐藤燃料から仕入れた紀州備長炭の火力で焼き上げています。</p>
-          <blockquote>「今日も最高の鶏が届きました。八ヶ岳から、甲斐路軍鶏。佐藤燃料様から仕入れた紀州備長炭の火力で閉じ込めます」</blockquote>
-        </article>
-        <article class="kodawari-item">
-          <span class="num">02 ／ 運営</span>
+      <ul class="oshinagaki">
+        <li>
+          <h3>甲斐路軍鶏と紀州備長炭</h3>
+          <p>八ヶ岳産の甲斐路軍鶏を、佐藤燃料から仕入れた紀州備長炭の火力で焼き上げています。素材と火にこだわった一皿を。</p>
+        </li>
+        <li>
           <h3>複数店舗を手がけてきた運営</h3>
-          <p class="body-text">自由が丘・二子玉川エリアで複数の飲食店を展開してきた運営グループの新店として、2026年8月8日にオープンしました。</p>
-        </article>
-        <article class="kodawari-item">
-          <span class="num">03 ／ 接客</span>
+          <p>自由が丘・二子玉川エリアで複数の飲食店を展開してきた運営グループの新店です。2026年8月8日にオープンしました。</p>
+        </li>
+        <li>
           <h3>また来たいと思える一軒へ</h3>
-          <p class="body-text">焼鳥だけで終わらせない、最後の一口まで楽しんでいただける一軒を目指しています。</p>
-          <blockquote>「焼鳥だけでは終わらない。最後の一口まで楽しんでいただけるように。『また来たい。』そう思っていただける一軒を目指します」</blockquote>
-        </article>
+          <p>焼鳥だけで終わらせない、最後の一口まで楽しんでいただける一軒を目指しています。コースを中心にお楽しみください。</p>
+        </li>
+      </ul>
+
+      <div class="pull-quote">
+        <span class="eyebrow-sm">店主のことば</span>
+        <p class="quote-text">「今日も最高の鶏が届きました。八ヶ岳から、甲斐路軍鶏。佐藤燃料様から仕入れた紀州備長炭の火力で閉じ込めます。」</p>
+        <p class="quote-cite">― お店のThreadsより</p>
       </div>
     </div>
   </section>
@@ -599,18 +642,24 @@
     </div>
   </section>
 
-  <section id="access" aria-labelledby="access-h">
+  <section id="reserve" aria-labelledby="reserve-h">
     <div class="wrap">
-      <span class="eyebrow-sm">店舗情報</span>
-      <h2 id="access-h">アクセス・営業時間</h2>
+      <span class="eyebrow-sm">ご予約</span>
+      <h2 id="reserve-h">ご予約について</h2>
+      <p class="section-lead">現在、ネット予約はご用意していません。お電話またはThreadsのDMでお問い合わせください。</p>
 
-      <dl class="info-table">
-        <div class="info-row">
-          <dt>住所</dt>
-          <dd>〒152-0035　東京都目黒区自由が丘1-3-21　キアンビル1F<br>
-            <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%9B%AE%E9%BB%92%E5%8C%BA%E8%87%AA%E7%94%B1%E3%81%8C%E4%B8%981-3-21%20%E3%82%AD%E3%82%A2%E3%83%B3%E3%83%93%E3%83%AB" target="_blank" rel="noopener">Googleマップで見る</a>
-          </dd>
-        </div>
+      <div class="tel-block">
+        <span class="tel-label">お電話でのご予約</span>
+        <a class="tel-giant" href="tel:0364214766">03-6421-4766</a>
+        <span class="tel-note">15:00頃〜22:00頃</span>
+      </div>
+
+      <div class="threads-note">
+        <p>ThreadsのDMでも承ります。</p>
+        <a class="btn btn-line" href="https://www.threads.net/@narihiroseki" target="_blank" rel="noopener">Threadsを見る（@narihiroseki）</a>
+      </div>
+
+      <dl class="hours-table">
         <div class="info-row">
           <dt>営業時間</dt>
           <dd>15:00頃〜22:00頃
@@ -622,48 +671,16 @@
           <dd>不定休</dd>
         </div>
         <div class="info-row">
-          <dt>開店日</dt>
-          <dd>2026年8月8日</dd>
-        </div>
-        <div class="info-row">
-          <dt>電話</dt>
-          <dd><a class="tellink" href="tel:0364214766">03-6421-4766</a></dd>
+          <dt>住所</dt>
+          <dd>〒152-0035　東京都目黒区自由が丘1-3-21　キアンビル1F<br>
+            <a class="maplink" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%9B%AE%E9%BB%92%E5%8C%BA%E8%87%AA%E7%94%B1%E3%81%8C%E4%B8%981-3-21%20%E3%82%AD%E3%82%A2%E3%83%B3%E3%83%93%E3%83%AB" target="_blank" rel="noopener">Googleマップで見る</a>
+          </dd>
         </div>
       </dl>
-
-      <div class="info-cta">
-        <a class="btn btn-primary" href="tel:0364214766">電話をかける</a>
-        <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E7%9B%AE%E9%BB%92%E5%8C%BA%E8%87%AA%E7%94%B1%E3%81%8C%E4%B8%981-3-21%20%E3%82%AD%E3%82%A2%E3%83%B3%E3%83%93%E3%83%AB" target="_blank" rel="noopener">地図を見る</a>
-      </div>
     </div>
   </section>
 
-  <section class="alt" id="reserve" aria-labelledby="reserve-h">
-    <div class="wrap">
-      <span class="eyebrow-sm">ご予約</span>
-      <h2 id="reserve-h">ご予約について</h2>
-      <p class="section-lead">現在、ネット予約はご用意していません。お電話またはThreadsのDMでお問い合わせください。</p>
-
-      <div class="reserve-box">
-        <div class="reserve-item">
-          <div class="rtext">
-            <div class="rtitle">お電話でのご予約</div>
-            <div class="rsub">15:00頃〜22:00頃</div>
-          </div>
-          <a class="btn btn-primary" href="tel:0364214766">03-6421-4766</a>
-        </div>
-        <div class="reserve-item">
-          <div class="rtext">
-            <div class="rtitle">Threadsからのお問い合わせ</div>
-            <div class="rsub">@narihiroseki</div>
-          </div>
-          <a class="btn btn-outline" href="https://www.threads.net/@narihiroseki" target="_blank" rel="noopener">Threadsを見る</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="about-page" aria-labelledby="about-page-h">
+  <section class="alt" id="about-page" aria-labelledby="about-page-h">
     <div class="wrap">
       <span class="eyebrow-sm">このページについて</span>
       <h2 id="about-page-h">情報の出典</h2>
